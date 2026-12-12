@@ -1,6 +1,17 @@
+[workspace]
+resolver = "3"
+members = [
+    "vassar-compile",
+    "vassar-interpret",
+]
+
 [package]
 name = "vassar"
 version = "0.1.0"
 edition = "2024"
+
+[[bin]]
+name = "vsr"
+path = "src/main.rs"
 
 [dependencies]

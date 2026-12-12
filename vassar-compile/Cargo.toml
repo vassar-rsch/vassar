@@ -1,0 +1,10 @@
+[package]
+name = "vassar-compile"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "vsr_compile"
+path = "src/lib.rs"
+
+[dependencies]
