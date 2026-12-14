@@ -15,9 +15,6 @@ pub struct Token {
 
 impl Token {
     pub fn from(class: TokenClass, value: String) -> Self {
-        Self {
-            class,
-            value,
-        }
+        Self { class, value }
     }
 }

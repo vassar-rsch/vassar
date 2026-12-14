@@ -10,10 +10,10 @@ pub enum TokenizerState {
     Await,
 
     /// Token construction.
-    Construct (TokenClass),
+    Construct(TokenClass),
 
     /// Token emission.
-    Emit (TokenClass),
+    Emit(TokenClass),
 
     /// Error.
     Invalid,

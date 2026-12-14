@@ -46,14 +46,14 @@ impl Tokenstream {
     /// consuming any token.
     pub fn peek_by(&mut self, n: usize) -> Option<Token> {
         if self.index < self.tokens.len() {
-            Some (self.tokens[self.index + n].clone())
+            Some(self.tokens[self.index + n].clone())
         } else {
             // Lazy evaluation logic: while there are still
             // tokens to construct, keep constructing tokens
             // until we're ready to peek
             while let Some(_) = self.tokenize() {
                 if self.tokens.len() > self.index + n {
-                    return Some (self.tokens[self.index + n].clone())
+                    return Some(self.tokens[self.index + n].clone());
                 }
             }
 
@@ -72,7 +72,7 @@ impl Tokenstream {
     pub fn next(&mut self) -> Option<Token> {
         let next = self.peek_by(0);
         self.index += 1;
-        next        
+        next
     }
 
     /// Discard the next `n` characters in the tokenstream without
@@ -91,7 +91,9 @@ fn construct_next_token(charstream: &mut Charstream) -> Option<Token> {
     let mut state = TokenizerState::Await;
     let mut token_buffer = String::new();
 
-    while let Some(c) = charstream.peek() && state != TokenizerState::Invalid {
+    while let Some(c) = charstream.peek()
+        && state != TokenizerState::Invalid
+    {
         // Discard whitespace
         use TokenizerState::*;
         if state == Await {
@@ -102,23 +104,23 @@ fn construct_next_token(charstream: &mut Charstream) -> Option<Token> {
         use TokenClass::*;
         match state {
             Await => match c {
-                'a'..='z' => state = Construct (Identifier),
-                '0'..='9' => state = Construct (Integer),
-                '[' => state = Construct (OpenBracket),
-                ']' => state = Construct (CloseBracket),
-                '{' => state = Construct (OpenBrace),
-                '}' => state = Construct (CloseBrace),
+                'a'..='z' => state = Construct(Identifier),
+                '0'..='9' => state = Construct(Integer),
+                '[' => state = Construct(OpenBracket),
+                ']' => state = Construct(CloseBracket),
+                '{' => state = Construct(OpenBrace),
+                '}' => state = Construct(CloseBrace),
                 ' ' | '\n' | '\t' => state = Await,
                 _ => state = Invalid,
             },
-            Construct (class) => match (class, c) {
-                (Identifier, 'a'..='z' | '0'..='9' | '_' ) => (),
+            Construct(class) => match (class, c) {
+                (Identifier, 'a'..='z' | '0'..='9' | '_') => (),
                 (Integer, '0'..='9') => (),
                 (Integer, '.') => state = Construct(Float),
                 (Float, '0'..='9') => (),
                 _ => state = Emit(class),
             },
-            Emit (class) => return Some(Token::from(class, token_buffer.to_owned())),
+            Emit(class) => return Some(Token::from(class, token_buffer.to_owned())),
             Invalid => break,
         }
 
@@ -134,8 +136,8 @@ fn construct_next_token(charstream: &mut Charstream) -> Option<Token> {
     use TokenizerState::*;
     match state {
         Await => None,
-        Construct (class) => Some(Token::from(class, token_buffer.to_owned())),
-        Emit (class) => Some(Token::from(class, token_buffer.to_owned())),
+        Construct(class) => Some(Token::from(class, token_buffer.to_owned())),
+        Emit(class) => Some(Token::from(class, token_buffer.to_owned())),
         Invalid => todo!(),
     }
 }

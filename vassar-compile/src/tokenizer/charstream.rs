@@ -25,7 +25,7 @@ impl Charstream {
     /// consuming any character.
     pub fn peek_by(&self, n: usize) -> Option<char> {
         if self.index < self.characters.len() {
-            Some (self.characters[self.index + n])
+            Some(self.characters[self.index + n])
         } else {
             None
         }
@@ -42,7 +42,7 @@ impl Charstream {
     pub fn next(&mut self) -> Option<char> {
         let next = self.peek_by(0);
         self.index += 1;
-        next        
+        next
     }
 
     /// Discard the next `n` characters in the charstream without

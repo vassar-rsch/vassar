@@ -15,9 +15,7 @@ impl Tokenizer {
     /// Construct a new tokenizer from an input `String`.
     pub fn from(string: String) -> Self {
         Self {
-            tokenstream: Tokenstream::from_charstream(
-                Charstream::from_string(string),
-            ),
+            tokenstream: Tokenstream::from_charstream(Charstream::from_string(string)),
         }
     }
 
