@@ -44,10 +44,4 @@ impl Charstream {
         self.index += 1;
         next
     }
-
-    /// Discard the next `n` characters in the charstream without
-    /// returning them.
-    pub fn skip_by(&mut self, n: usize) {
-        self.index += n;
-    }
 }

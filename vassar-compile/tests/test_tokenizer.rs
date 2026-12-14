@@ -2,7 +2,7 @@
 // Copyright (c) 2026- Joseph Hobbs
 //! Integration tests for the Vassar tokenizer.
 
-use vsr_compile::tokenizer::{Token, TokenClass, Tokenizer};
+use vsr_compile::tokenizer::{Token, Tokenizer};
 
 /// Given an input `&str`, collect its tokens into a vector.
 fn tokenize(string: &str) -> Vec<Token> {
