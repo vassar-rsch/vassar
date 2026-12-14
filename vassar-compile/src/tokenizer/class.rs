@@ -26,4 +26,13 @@ pub enum TokenClass {
 
     /// Floating-point number.
     Float,
+
+    /// Semicolon.
+    Semicolon,
+
+    /// Comma.
+    Comma,
+
+    /// Gets (assignment).
+    Gets,
 }
