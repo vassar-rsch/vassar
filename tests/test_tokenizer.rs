@@ -40,7 +40,38 @@ fn test_declaration() {
 }
 
 #[test]
-fn test_assignment() {
+fn test_integer_assignment() {
+    let tokens = tokenize("i32{8} input <- [1, 2, 3, 4, 5, 6, 7, 8];");
+    assert_eq!(tokens, vec![
+        Token::identifier("i32"),
+        Token::open_brace(),
+        Token::integer("8"),
+        Token::close_brace(),
+        Token::identifier("input"),
+        Token::gets(),
+        Token::open_bracket(),
+        Token::integer("1"),
+        Token::comma(),
+        Token::integer("2"),
+        Token::comma(),
+        Token::integer("3"),
+        Token::comma(),
+        Token::integer("4"),
+        Token::comma(),
+        Token::integer("5"),
+        Token::comma(),
+        Token::integer("6"),
+        Token::comma(),
+        Token::integer("7"),
+        Token::comma(),
+        Token::integer("8"),
+        Token::close_bracket(),
+        Token::semicolon(),
+    ]);
+}
+
+#[test]
+fn test_float_assignment() {
     let tokens = tokenize("f64{4} input <- [1.0, 2.0, 3.0, 4.0];");
     assert_eq!(tokens, vec![
         Token::identifier("f64"),
