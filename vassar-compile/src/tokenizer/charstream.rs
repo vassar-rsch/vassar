@@ -14,7 +14,7 @@ pub struct Charstream {
 
 impl Charstream {
     /// Construct a new charstream from an input `String`.
-    pub fn new(string: String) -> Self {
+    pub fn from_string(string: String) -> Self {
         Self {
             characters: string.chars().collect(),
             index: 0,

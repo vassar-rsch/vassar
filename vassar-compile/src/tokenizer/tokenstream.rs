@@ -2,14 +2,17 @@
 // Copyright (c) 2026- Joseph Hobbs
 //! Outgoing token buffer abstraction.
 
-use super::{Charstream, Token};
+use super::{Charstream, Token, TokenClass, TokenizerState};
 
 #[derive(Debug)]
-/// Lazy tokenizer, converting a charstream to tokens as they are
+/// Lazy tokenstream, converting a charstream to tokens as they are
 /// required by the parser downstream.
 pub struct Tokenstream {
     /// Outgoing token buffer.
     tokens: Vec<Token>,
+
+    /// Incoming charstream.
+    charstream: Charstream,
 
     /// Index.
     index: usize,
@@ -17,9 +20,10 @@ pub struct Tokenstream {
 
 impl Tokenstream {
     /// Construct a new tokenstream from a tokenstream.
-    pub fn new(charstream: Charstream) -> Self {
+    pub fn from_charstream(charstream: Charstream) -> Self {
         Self {
             tokens: Vec::new(),
+            charstream,
             index: 0,
         }
     }
@@ -28,7 +32,14 @@ impl Tokenstream {
     /// it to the outgoing token buffer and notifying the caller
     /// if a new token was constructed.
     pub fn tokenize(&mut self) -> Option<()> {
-        todo!()
+        let maybe_token = construct_next_token(&mut self.charstream);
+
+        if let Some(t) = maybe_token {
+            self.tokens.push(t);
+            Some(())
+        } else {
+            None
+        }
     }
 
     /// Peek `n` tokens ahead in the tokenstream without
@@ -68,5 +79,63 @@ impl Tokenstream {
     /// returning them.
     pub fn skip_by(&mut self, n: usize) {
         self.index += n;
+    }
+}
+
+/// Construct the next token from a charstream.
+///
+/// This function runs on a simple "finite state machine" model.
+/// See documentation for `vassar_compile::TokenizerState` for more
+/// information.
+fn construct_next_token(charstream: &mut Charstream) -> Option<Token> {
+    let mut state = TokenizerState::Await;
+    let mut token_buffer = String::new();
+
+    while let Some(c) = charstream.peek() && state != TokenizerState::Invalid {
+        // Discard whitespace
+        use TokenizerState::*;
+        if state == Await {
+            token_buffer.clear();
+        }
+
+        // FSM logic
+        use TokenClass::*;
+        match state {
+            Await => match c {
+                'a'..='z' => state = Construct (Identifier),
+                '0'..='9' => state = Construct (Integer),
+                '[' => state = Construct (OpenBracket),
+                ']' => state = Construct (CloseBracket),
+                '{' => state = Construct (OpenBrace),
+                '}' => state = Construct (CloseBrace),
+                ' ' | '\n' | '\t' => state = Await,
+                _ => state = Invalid,
+            },
+            Construct (class) => match (class, c) {
+                (Identifier, 'a'..='z' | '0'..='9' | '_' ) => (),
+                (Integer, '0'..='9') => (),
+                (Integer, '.') => state = Construct(Float),
+                (Float, '0'..='9') => (),
+                _ => state = Emit(class),
+            },
+            Emit (class) => return Some(Token::from(class, token_buffer.to_owned())),
+            Invalid => break,
+        }
+
+        // If we're emitting, `c` belongs to the *next* token
+        if let Emit(_) = state {
+            // do nothing
+        } else {
+            token_buffer.push(c);
+            charstream.next();
+        }
+    }
+
+    use TokenizerState::*;
+    match state {
+        Await => None,
+        Construct (class) => Some(Token::from(class, token_buffer.to_owned())),
+        Emit (class) => Some(Token::from(class, token_buffer.to_owned())),
+        Invalid => todo!(),
     }
 }
