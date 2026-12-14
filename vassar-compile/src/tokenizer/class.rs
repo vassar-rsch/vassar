@@ -2,8 +2,6 @@
 // Copyright (c) 2026- Joseph Hobbs
 //! Token class abstraction for the Vassar compiler.
 
-use super::Motif;
-
 #[derive(PartialEq, Eq, Clone, Copy, Debug)]
 pub enum TokenClass {
     /// Identifier.

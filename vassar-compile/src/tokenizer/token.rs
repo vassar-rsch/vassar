@@ -2,7 +2,7 @@
 // Copyright (c) 2026- Joseph Hobbs
 //! Token abstraction for the Vassar compiler.
 
-use super::{Motif, TokenClass};
+use super::TokenClass;
 
 #[derive(PartialEq, Eq, Clone, Debug)]
 pub struct Token {
