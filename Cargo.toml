@@ -14,4 +14,8 @@ edition = "2024"
 name = "vsr"
 path = "src/main.rs"
 
-[dependencies]
+[dependencies.vassar-compile]
+path = "./vassar-compile"
+
+[dependencies.vassar-interpret]
+path = "./vassar-interpret"
