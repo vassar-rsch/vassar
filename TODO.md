@@ -3,6 +3,7 @@
 ## Meta
 
 - [ ] Complete this TODO list
+- [ ] Improve error handling
 
 ## Tokenizer
 
@@ -16,3 +17,7 @@
 ## Standard library
 
 - [ ] Implement standard library
+
+## CLI
+
+- [ ] Implement CLI argument validation
