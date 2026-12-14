@@ -21,6 +21,12 @@ fn test_empty() {
 }
 
 #[test]
+fn test_identifier_with_comment() {
+    let tokens = tokenize("! this is a comment\nhello");
+    assert_eq!(tokens, vec![Token::comment("! this is a comment"), Token::identifier("hello")]);
+}
+
+#[test]
 fn test_identifier() {
     let tokens = tokenize("hello");
     assert_eq!(tokens, vec![Token::identifier("hello")]);

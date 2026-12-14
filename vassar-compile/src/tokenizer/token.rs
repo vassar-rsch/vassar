@@ -27,6 +27,14 @@ impl Token {
         }
     }
 
+    /// Construct a comment from an input string.
+    pub fn comment(value: &str) -> Self {
+        Self {
+            class: TokenClass::Comment,
+            value: value.to_string(),
+        }
+    }
+
     /// Construct an integer from an input string.
     pub fn integer(value: &str) -> Self {
         Self {
@@ -72,6 +80,22 @@ impl Token {
         Self {
             class: TokenClass::CloseBrace,
             value: '}'.to_string(),
+        }
+    }
+
+    /// Construct an opening parenthesis.
+    pub fn open_paren() -> Self {
+        Self {
+            class: TokenClass::OpenParen,
+            value: '('.to_string(),
+        }
+    }
+
+    /// Construct a closing parenthesis.
+    pub fn close_paren() -> Self {
+        Self {
+            class: TokenClass::CloseParen,
+            value: ')'.to_string(),
         }
     }
 

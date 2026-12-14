@@ -19,6 +19,12 @@ pub enum TokenClass {
     /// Closing square bracket.
     CloseBracket,
 
+    /// Opening parenthesis.
+    OpenParen,
+
+    /// Closing parenthesis.
+    CloseParen,
+
     /// Integer.
     Integer,
 
@@ -33,4 +39,7 @@ pub enum TokenClass {
 
     /// Gets (assignment).
     Gets,
+
+    /// Comment.
+    Comment,
 }
